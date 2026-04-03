@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}IntelliSearch — Home{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- ===== Hero Section ===== -->
+  <div class="hero-section text-center py-5 animate-fadein">
+    <div class="hero-icon mb-3">
+      <i class="bi bi-search display-1 text-primary"></i>
+    </div>
+    <h1 class="display-5 fw-bold">Intelligent Search Engine</h1>
+    <p class="lead text-muted">
+      Upload documents and find what matters — powered by <strong>TF-IDF</strong> information retrieval.
+    </p>
+
+    <!-- ===== Search Bar ===== -->
+    <form action="{{ url_for('search') }}" method="GET" class="search-form mx-auto mt-4">
+      <div class="input-group input-group-lg shadow-sm">
+        <input
+          type="text"
+          name="query"
+          class="form-control search-input"
+          placeholder="Search your documents..."
+          required
+          autofocus
+          autocomplete="off"
+        />
+        <button class="btn btn-primary px-4" type="submit">
+          <i class="bi bi-search me-1"></i> Search
+        </button>
+      </div>
+      <div class="form-text text-muted mt-2">
+        Try: <em>"machine learning"</em>, <em>"climate change"</em>, <em>"neural network"</em>
+      </div>
+    </form>
+  </div>
+
+  <hr class="my-4" />
+
+  <!-- ===== Stats Bar ===== -->
+  <div class="row text-center g-3 mb-4 animate-fadein-delay">
+    <div class="col-md-4">
+      <div class="stat-card p-3 rounded bg-primary bg-opacity-10 border border-primary border-opacity-25">
+        <div class="fs-2 fw-bold text-primary">{{ doc_list | length }}</div>
+        <div class="text-muted small">Documents Indexed</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card p-3 rounded bg-success bg-opacity-10 border border-success border-opacity-25">
+        <div class="fs-2 fw-bold text-success">TF-IDF</div>
+        <div class="text-muted small">Ranking Algorithm</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card p-3 rounded bg-warning bg-opacity-10 border border-warning border-opacity-25">
+        <div class="fs-2 fw-bold text-warning">Live</div>
+        <div class="text-muted small">Real-time Indexing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Indexed Documents List ===== -->
+  <div class="card shadow-sm mb-5 animate-fadein-delay">
+    <div class="card-header d-flex justify-content-between align-items-center bg-white">
+      <h5 class="mb-0"><i class="bi bi-folder2-open me-2 text-primary"></i>Indexed Documents</h5>
+      <a href="{{ url_for('upload') }}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-plus-lg me-1"></i>Add Document
+      </a>
+    </div>
+    <div class="card-body p-0">
+      {% if doc_list %}
+        <ul class="list-group list-group-flush">
+          {% for doc in doc_list %}
+          <li class="list-group-item d-flex align-items-center py-3 doc-item">
+            <span class="doc-icon me-3">
+              {% if doc.endswith('.pdf') %}
+                <i class="bi bi-file-earmark-pdf text-danger fs-5"></i>
+              {% else %}
+                <i class="bi bi-file-earmark-text text-primary fs-5"></i>
+              {% endif %}
+            </span>
+            <span class="doc-name">{{ doc }}</span>
+            <span class="badge bg-secondary ms-auto">indexed</span>
+          </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="text-center py-5 text-muted">
+          <i class="bi bi-inbox display-4 d-block mb-3"></i>
+          <p>No documents yet. <a href="{{ url_for('upload') }}">Upload your first document!</a></p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ===== How It Works ===== -->
+  <div class="card shadow-sm mb-5 animate-fadein-delay">
+    <div class="card-header bg-white">
+      <h5 class="mb-0"><i class="bi bi-lightbulb me-2 text-warning"></i>How It Works</h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 text-center">
+        <div class="col-md-4">
+          <div class="step-circle bg-primary text-white mx-auto mb-2">1</div>
+          <h6 class="fw-bold">Upload Documents</h6>
+          <p class="text-muted small">Add .txt or .pdf files to the document store.</p>
+        </div>
+        <div class="col-md-4">
+          <div class="step-circle bg-success text-white mx-auto mb-2">2</div>
+          <h6 class="fw-bold">Auto Indexing</h6>
+          <p class="text-muted small">Documents are indexed using TF-IDF vectorization automatically.</p>
+        </div>
+        <div class="col-md-4">
+          <div class="step-circle bg-warning text-dark mx-auto mb-2">3</div>
+          <h6 class="fw-bold">Ranked Results</h6>
+          <p class="text-muted small">Search returns results ranked by cosine similarity score.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Animate search input on focus
+  const input = document.querySelector('.search-input');
+  input.addEventListener('focus', () => input.classList.add('focused'));
+  input.addEventListener('blur', () => input.classList.remove('focused'));
+</script>
+{% endblock %}

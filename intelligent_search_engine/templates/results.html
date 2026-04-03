@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Results for "{{ query }}" — IntelliSearch{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- ===== Inline Search Bar ===== -->
+  <div class="py-4 animate-fadein">
+    <form action="{{ url_for('search') }}" method="GET" class="search-form mx-auto">
+      <div class="input-group shadow-sm">
+        <input
+          type="text"
+          name="query"
+          class="form-control search-input"
+          value="{{ query }}"
+          placeholder="Search again..."
+          required
+          autocomplete="off"
+        />
+        <button class="btn btn-primary px-4" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== Results Summary ===== -->
+  <div class="d-flex align-items-center mb-3 animate-fadein">
+    <div>
+      <h5 class="mb-0">
+        {% if result_count > 0 %}
+          <span class="text-success"><i class="bi bi-check-circle me-2"></i></span>
+          <strong>{{ result_count }}</strong> result{{ 's' if result_count != 1 }} found for
+          <span class="text-primary">"{{ query }}"</span>
+        {% else %}
+          <span class="text-danger"><i class="bi bi-x-circle me-2"></i></span>
+          No results found for <span class="text-primary">"{{ query }}"</span>
+        {% endif %}
+      </h5>
+      <small class="text-muted">Ranked by TF-IDF cosine similarity</small>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm ms-auto">
+      <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+  </div>
+
+  <!-- ===== Result Cards ===== -->
+  {% if results %}
+    {% for result in results %}
+    <div class="card result-card shadow-sm mb-3 animate-fadein-delay" style="animation-delay: {{ loop.index0 * 0.08 }}s">
+      <div class="card-body">
+
+        <!-- Document Header -->
+        <div class="d-flex align-items-start justify-content-between mb-2">
+          <div class="d-flex align-items-center">
+            <span class="rank-badge me-3">#{{ loop.index }}</span>
+            <div>
+              <h6 class="card-title mb-0 fw-bold">
+                {% if result.filename.endswith('.pdf') %}
+                  <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                {% else %}
+                  <i class="bi bi-file-earmark-text text-primary me-2"></i>
+                {% endif %}
+                {{ result.filename }}
+              </h6>
+              <small class="text-muted">{{ result.word_count }} words</small>
+            </div>
+          </div>
+
+          <!-- Relevance Score Badge -->
+          <div class="text-end">
+            <div class="score-badge
+              {% if result.score >= 50 %}score-high
+              {% elif result.score >= 20 %}score-medium
+              {% else %}score-low{% endif %}
+            ">
+              {{ result.score }}%
+            </div>
+            <small class="text-muted d-block">relevance</small>
+          </div>
+        </div>
+
+        <!-- Relevance Progress Bar -->
+        <div class="progress mb-3" style="height: 6px;">
+          <div
+            class="progress-bar
+              {% if result.score >= 50 %}bg-success
+              {% elif result.score >= 20 %}bg-warning
+              {% else %}bg-danger{% endif %}"
+            role="progressbar"
+            style="width: {{ [result.score, 100] | min }}%"
+            aria-valuenow="{{ result.score }}"
+            aria-valuemin="0" aria-valuemax="100">
+          </div>
+        </div>
+
+        <!-- Snippet with Highlighted Keywords -->
+        <p class="card-text snippet-text">
+          {{ result.snippet | safe }}
+        </p>
+
+      </div>
+    </div>
+    {% endfor %}
+
+  {% else %}
+    <!-- No Results State -->
+    <div class="text-center py-5 animate-fadein">
+      <i class="bi bi-file-earmark-x display-3 text-muted d-block mb-3"></i>
+      <h5 class="text-muted">No matching documents found.</h5>
+      <p class="text-muted">Try a different keyword, or <a href="{{ url_for('upload') }}">upload more documents</a>.</p>
+      <a href="{{ url_for('index') }}" class="btn btn-primary mt-2">
+        <i class="bi bi-house me-1"></i>Go Home
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Animate result cards on scroll (Intersection Observer)
+  const cards = document.querySelectorAll('.result-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(card => observer.observe(card));
+</script>
+{% endblock %}
