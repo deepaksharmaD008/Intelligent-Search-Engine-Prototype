@@ -1,0 +1,213 @@
+/* ============================================================
+   Intelligent Search Engine Prototype — Custom Styles
+   ============================================================ */
+
+/* ---- Root Variables ---- */
+:root {
+  --primary:    #0d6efd;
+  --success:    #198754;
+  --warning:    #ffc107;
+  --danger:     #dc3545;
+  --light-bg:   #f8f9fa;
+  --card-radius: 12px;
+  --transition: 0.25s ease;
+}
+
+/* ---- Base ---- */
+body {
+  background-color: #f0f4f8;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #333;
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  border-bottom: 3px solid rgba(255,255,255,0.15);
+}
+.navbar-brand {
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Hero Section ---- */
+.hero-section {
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+.hero-icon i {
+  opacity: 0.85;
+}
+
+/* ---- Search Form ---- */
+.search-form {
+  max-width: 650px;
+}
+.search-input {
+  border-radius: 8px 0 0 8px !important;
+  border: 2px solid #dee2e6;
+  font-size: 1rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.search-input:focus,
+.search-input.focused {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.2);
+}
+
+/* ---- Stat Cards ---- */
+.stat-card {
+  transition: transform var(--transition);
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ---- Document List ---- */
+.doc-item {
+  transition: background-color var(--transition);
+}
+.doc-item:hover {
+  background-color: #eef2ff;
+}
+.doc-icon {
+  width: 30px;
+  text-align: center;
+}
+.doc-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* ---- How It Works — Step Circles ---- */
+.step-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ---- Result Cards ---- */
+.result-card {
+  border-radius: var(--card-radius);
+  border: 1px solid #e2e8f0;
+  transition: transform var(--transition), box-shadow var(--transition);
+  opacity: 0;
+  transform: translateY(16px);
+}
+.result-card.visible,
+.result-card {
+  animation: slideUp 0.4s ease forwards;
+}
+.result-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+}
+
+/* ---- Rank Badge ---- */
+.rank-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* ---- Score Badge ---- */
+.score-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.score-high   { background: #d1fae5; color: #065f46; }
+.score-medium { background: #fef3c7; color: #92400e; }
+.score-low    { background: #fee2e2; color: #991b1b; }
+
+/* ---- Snippet Text ---- */
+.snippet-text {
+  font-size: 0.92rem;
+  color: #555;
+  line-height: 1.6;
+  border-left: 3px solid #dee2e6;
+  padding-left: 1rem;
+  margin-bottom: 0;
+}
+
+/* ---- Keyword Highlight ---- */
+mark {
+  background-color: #fde68a;
+  color: #1a1a1a;
+  border-radius: 3px;
+  padding: 1px 3px;
+  font-weight: 600;
+}
+
+/* ---- Upload Zone ---- */
+.upload-zone {
+  background-color: #f8faff;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+  border-color: #c7d2fe !important;
+}
+.upload-zone:hover {
+  background-color: #eef2ff;
+  border-color: var(--primary) !important;
+}
+.upload-zone.drag-over {
+  background-color: #dbeafe;
+  border-color: var(--primary) !important;
+}
+.border-dashed {
+  border-style: dashed !important;
+}
+
+/* ---- Cards General ---- */
+.card {
+  border-radius: var(--card-radius);
+  border: 1px solid #e2e8f0;
+}
+.card-header {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 1.25rem;
+}
+
+/* ---- Footer ---- */
+.footer {
+  font-size: 0.82rem;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadein {
+  animation: fadeIn 0.5s ease forwards;
+}
+.animate-fadein-delay {
+  animation: fadeIn 0.6s ease 0.15s forwards;
+  opacity: 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 576px) {
+  .hero-section { padding-top: 2rem; }
+  .search-form { max-width: 100%; }
+  .rank-badge { width: 30px; height: 30px; font-size: 0.75rem; }
+}

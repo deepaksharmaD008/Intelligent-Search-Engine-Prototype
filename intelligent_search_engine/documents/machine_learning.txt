@@ -1,0 +1,30 @@
+Introduction to Machine Learning
+
+Machine learning is a subset of artificial intelligence (AI) that enables computers to learn from data and improve their performance on tasks without being explicitly programmed. It focuses on developing algorithms that can access data and use it to learn for themselves.
+
+Types of Machine Learning:
+
+1. Supervised Learning
+In supervised learning, the algorithm is trained on labeled data. The model learns to map input features to output labels based on example input-output pairs. Common algorithms include linear regression, logistic regression, decision trees, and support vector machines (SVM).
+
+2. Unsupervised Learning
+Unsupervised learning involves training on unlabeled data. The algorithm tries to find hidden patterns or intrinsic structures in input data. Clustering (K-Means, DBSCAN) and dimensionality reduction (PCA) are popular techniques.
+
+3. Reinforcement Learning
+In reinforcement learning, an agent learns to make decisions by interacting with an environment. It receives rewards or penalties based on its actions and tries to maximize cumulative reward. Deep Q-Networks (DQN) and policy gradient methods are widely used.
+
+Applications of Machine Learning:
+- Image and speech recognition
+- Natural language processing (NLP)
+- Recommendation systems (Netflix, Spotify)
+- Fraud detection in banking
+- Medical diagnosis and prognosis
+- Autonomous vehicles
+
+Key Concepts:
+- Feature engineering: Selecting and transforming raw data into meaningful inputs.
+- Overfitting: When a model performs well on training data but poorly on new data.
+- Gradient descent: Optimization algorithm used to minimize the loss function.
+- Neural networks: Computing systems inspired by biological neural networks in brains.
+
+Machine learning is transforming industries by automating complex tasks and uncovering patterns in large datasets that humans cannot easily detect.
